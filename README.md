@@ -169,7 +169,9 @@ E:\Project\Logs2\W3\tools\ollama\ollama.exe serve
 - `week11_智能体/W11_备课单.md`：根据四步输出整理的一页备课单。
 - `week11_智能体/W11_范式辨析.md`：ReAct 与 Plan-then-Execute 的两句话辨析及教学意义。
 - `week11_智能体/M1_protocol_final.md`：M1 会话协议定稿（事件字段、状态机、权威与幂等、断线语义）。
-- `week12_低代码/system_prompt.md`、`week12_低代码/W12_预习操作清单.md`：Coze/Dify 机器人系统提示词、试跑样例和截图提交说明。
+- `week12_低代码/system_prompt.md`、`W12_预习操作清单.md`：Dify 机器人系统提示词和试跑操作记录。
+- `week12_低代码/dify_preview_1.png`、`dify_preview_2.png`、`dify_preview_3.png`：Dify 预览模式下“优点 / 问题 / 修改建议”三段反馈截图。
+- `week12_低代码/dify_preview_output.txt`、`选型反思.md`：完整试跑回答和代码版/Dify 平台版选型反思。
 - `week07_RAG/rag_qa.py`：知识库改为合并 `data/*.txt`，并通过文件指纹在语料变化后自动重建向量库。
 
 注入实验只在本机自己的知识库中进行；实验结束后已恢复 `data/愚公移山.txt`，再次运行未触发安全警报。
