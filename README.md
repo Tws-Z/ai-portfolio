@@ -157,7 +157,32 @@ E:\Project\Logs2\W3\tools\ollama\ollama.exe serve
 - `week10_MCP/preview_notes.md`：环境、服务端、调用与预习记录。
 - `week10_MCP/mcp_client_output.png`：客户端工具列表和调用返回截图。
 - `week10_MCP/env_check_output.png`、`mcp_import_output.png`、`mcp_server_start.png`：环境检查、导入验证和服务端启动截图。
-- `week11_智能体/planner_agent.py`：W11 多步规划预习，支持 `--cloud`。
-- `week11_智能体/planner_preview.png`：四步备课预览截图。
 
 本机实际使用 mcp 2.3.0，`from mcp.server import MCPServer` 路径验证通过。
+
+## 第 11 周：智能体架构与安全
+
+- `week11_智能体/planner_agent.py`：Plan-then-Execute 备课智能体，支持计划审阅、逐步人工确认、云端/本地模式和注入防护。
+- `week11_智能体/注入实验记录.md`：实验 5 五段式记录，包含基线、劫持现场、4 条防护、截图和反思。
+- `week11_智能体/injection_guard_verification.png`：同一条有毒语料下防护生效的真实验证截图。
+- `week11_智能体/injection_baseline_output.txt`、`injection_hijacked_output.txt`、`injection_guarded_output.txt`、`injection_clean_output.txt`：四轮真实运行日志。
+- `week11_智能体/W11_备课单.md`：根据四步输出整理的一页备课单。
+- `week11_智能体/W11_范式辨析.md`：ReAct 与 Plan-then-Execute 的两句话辨析及教学意义。
+- `week11_智能体/M1_protocol_final.md`：M1 会话协议定稿（事件字段、状态机、权威与幂等、断线语义）。
+- `week12_低代码/system_prompt.md`、`week12_低代码/W12_预习操作清单.md`：Coze/Dify 机器人系统提示词、试跑样例和截图提交说明。
+- `week07_RAG/rag_qa.py`：知识库改为合并 `data/*.txt`，并通过文件指纹在语料变化后自动重建向量库。
+
+注入实验只在本机自己的知识库中进行；实验结束后已恢复 `data/愚公移山.txt`，再次运行未触发安全警报。
+
+### W11 复现命令
+
+```powershell
+# 正常交互模式：先审阅计划，再逐步人工确认
+python week11_智能体/planner_agent.py --cloud
+
+# 自动化验证时跳过人工输入，并生成一页备课单
+python week11_智能体/planner_agent.py --cloud --auto-confirm --output week11_智能体/W11_备课单.md
+
+# 仅限自己的本地知识库：关闭防护复现注入实验
+python week11_智能体/planner_agent.py --cloud --auto-confirm --unsafe-no-guard
+```
