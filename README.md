@@ -188,3 +188,21 @@ python week11_智能体/planner_agent.py --cloud --auto-confirm --output week11_
 # 仅限自己的本地知识库：关闭防护复现注入实验
 python week11_智能体/planner_agent.py --cloud --auto-confirm --unsafe-no-guard
 ```
+
+
+## 第 12 周：低代码编排与阶段项目二
+
+- `week12_低代码/system_prompt.md`：作文批改智能体最终提示词，包含三段式、课文例句、教师复核和情绪标签。
+- `week12_低代码/knowledge/HSK3-4作文反馈知识库.md`：可供 Dify 上传的 HSK3–4 作文反馈参考资料。
+- `week12_低代码/W12_最终测试记录.md`：Dify 三类情绪标签最终测试记录和验收对照。
+- `week12_低代码/dify_final/`：鼓励、讲解、纠错三类测试的连续截图、完整回答和知识库绑定证据。
+- `week12_低代码/选型反思.md`：代码版与 Dify 的灵活性、可控性、上手速度打分、场景论证和迁移方案。
+- `week12_低代码/平台选型对照.md`：七家平台三维度对照与维护状态提醒。
+- `week12_低代码/情绪标签映射.md`、`W12_三类情绪测试用例.md`：标签到表情的映射规则和复现用例。
+- `week12_低代码/W12_提示词本地验证.md`：DeepSeek 本地三组格式验证备份。
+
+## 第 13 周预习：学科小游戏
+
+- `week13_小游戏/subject_game.html`：成语接龙单文件小游戏骨架。
+- `week13_小游戏/W13预习记录.md`：实际试玩、接龙判定源码分析和情绪标签接入思路。
+- `week13_小游戏/w13_game_preview.png`：输入“山清水秀”后接龙成功、得分 10 的真实运行截图。
