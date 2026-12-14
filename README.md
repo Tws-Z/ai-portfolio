@@ -201,8 +201,21 @@ python week11_智能体/planner_agent.py --cloud --auto-confirm --unsafe-no-guar
 - `week12_低代码/情绪标签映射.md`、`W12_三类情绪测试用例.md`：标签到表情的映射规则和复现用例。
 - `week12_低代码/W12_提示词本地验证.md`：DeepSeek 本地三组格式验证备份。
 
-## 第 13 周预习：学科小游戏
+## 第 13 周：学科小游戏与形象落地
 
-- `week13_小游戏/subject_game.html`：成语接龙单文件小游戏骨架。
-- `week13_小游戏/W13预习记录.md`：实际试玩、接龙判定源码分析和情绪标签接入思路。
-- `week13_小游戏/w13_game_preview.png`：输入“山清水秀”后接龙成功、得分 10 的真实运行截图。
+- `week13_小游戏/subject_game.html`：可玩的成语接龙 L1 版本，含成语词库、提示、连击计分、情绪形象与 L0 降级。
+- `week13_小游戏/W13预习记录.md`：五轮接龙、四条判定、原骨架三段定位和素材版权说明。
+- `week13_小游戏/W13迭代记录.md`：三轮迭代及至少 4 处结构/样式/逻辑手工修改说明。
+- `week13_小游戏/M2_形象驱动说明.md`：情绪标签到静态形象的输入输出边界和降级规则。
+- `week13_小游戏/w13_five_rounds.png`、`w13_judgment_test.txt`：五轮接龙结果和四条判定实测记录。
+- `week13_小游戏/w13_l1_encourage.png`、`w13_l1_explain.png`、`w13_l1_correct.png`、`w13_l1_fallback.png`：三套情绪和 L0 降级截图。
+- `week13_小游戏/assets/`：自绘原创 SVG 形象素材。
+
+## 第 14 周预习：多模态与语音
+
+- `week14_多模态/multimodal.py`：兼容 `QWEN_API_KEY` / `DASHSCOPE_API_KEY` 的图像理解与语音转写入口。
+- `week14_多模态/W14预习记录.md`：两个自问自答、素材状态、隐私判断和待配置密钥说明。
+- `week14_多模态/Capstone启动盘点.md`：作品清单、v2.0 范围、上线方式和 README 三节草稿。
+- `data/pic1.jpg`、`data/student_speech.mp3`：课程骨架自带的脱敏示例素材。
+
+当前 `DASHSCOPE_API_KEY` 为空，因此多模态 API 仍未实测通过；填写本人密钥后运行 `python week14_多模态/multimodal.py` 即可补齐验证。

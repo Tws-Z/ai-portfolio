@@ -2,53 +2,345 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>成语接龙 · 华文小助手</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成语接龙 · 华文小助手 L1</title>
 <style>
-  body{font-family:"Microsoft YaHei",sans-serif;text-align:center;background:#f7f3e9;color:#333}
-  h1{color:#8a5a2b}
-  #box{font-size:2em;margin:.6em;letter-spacing:.2em}
-  input{padding:.5em;font-size:1em;width:14em}
-  button{padding:.5em 1.2em;font-size:1em;background:#8a5a2b;color:#fff;border:none;border-radius:4px;cursor:pointer}
-  #tip{margin-top:1em;height:1.5em;font-weight:bold}
-  #score{color:#666}
+  :root{
+    --paper:#f3ead6;
+    --paper-deep:#e6d8bb;
+    --ink:#2e2922;
+    --ink-soft:#62594d;
+    --vermillion:#b24732;
+    --vermillion-dark:#873321;
+    --jade:#3f6f5a;
+    --gold:#a8792d;
+    --card:rgba(255,252,244,.92);
+    --line:rgba(74,61,45,.2);
+    --shadow:0 24px 70px rgba(72,52,28,.18);
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);
+    font-family:"STKaiti","KaiTi","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%,rgba(178,71,50,.12),transparent 30%),
+      radial-gradient(circle at 88% 20%,rgba(63,111,90,.13),transparent 32%),
+      repeating-linear-gradient(0deg,rgba(76,59,36,.025) 0 1px,transparent 1px 8px),
+      var(--paper);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;
+    background-image:radial-gradient(rgba(46,41,34,.16) .6px,transparent .6px);
+    background-size:9px 9px;mix-blend-mode:multiply;
+  }
+  .skip-link{
+    position:absolute;left:16px;top:-60px;padding:10px 16px;background:var(--ink);color:#fff;
+    border-radius:8px;z-index:10;text-decoration:none;
+  }
+  .skip-link:focus{top:16px}
+  main{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:38px 0 54px}
+  .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--vermillion);
+    font-size:.92rem;font-weight:700;letter-spacing:.12em;
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+  h1{margin:0;font-size:clamp(2rem,5vw,4.1rem);line-height:1.05;letter-spacing:.04em}
+  .subtitle{margin:10px 0 0;color:var(--ink-soft);font-family:"Microsoft YaHei",sans-serif;line-height:1.7}
+  .seal{
+    width:92px;height:92px;flex:0 0 auto;border:3px solid var(--vermillion);border-radius:18px;
+    display:grid;place-items:center;color:var(--vermillion);font-weight:800;font-size:1.25rem;
+    transform:rotate(3deg);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 7px var(--vermillion);
+  }
+  .game-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:20px}
+  .game-card,.avatar-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);backdrop-filter:blur(8px);
+  }
+  .game-card{padding:clamp(20px,4vw,34px);position:relative;overflow:hidden}
+  .game-card::after{
+    content:"接";position:absolute;right:-20px;bottom:-60px;font-size:13rem;line-height:1;
+    color:rgba(178,71,50,.045);pointer-events:none;
+  }
+  .scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+  .metric{padding:12px 14px;border-radius:14px;background:rgba(230,216,187,.45);border:1px solid var(--line)}
+  .metric-label{display:block;color:var(--ink-soft);font:600 .76rem/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.08em}
+  .metric-value{display:block;margin-top:4px;font-size:1.55rem;font-weight:800}
+  .current-wrap{
+    position:relative;text-align:center;padding:26px 16px 30px;border:1px solid var(--line);
+    border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(230,216,187,.34));
+  }
+  .current-wrap::before,.current-wrap::after{content:"";position:absolute;top:14px;bottom:14px;width:7px;border-radius:8px;background:var(--gold);opacity:.55}
+  .current-wrap::before{left:14px}.current-wrap::after{right:14px}
+  .hint-label{margin:0 0 8px;color:var(--ink-soft);font:600 .82rem/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.12em}
+  #box{font-size:clamp(2.2rem,8vw,4.6rem);font-weight:800;letter-spacing:.16em;text-indent:.16em}
+  .tail-hint{margin:10px 0 0;color:var(--vermillion-dark);font:600 .9rem/1.5 "Microsoft YaHei",sans-serif}
+  .controls{margin-top:22px}
+  .input-label{display:block;margin-bottom:8px;font:700 .9rem/1.4 "Microsoft YaHei",sans-serif}
+  .input-row{display:flex;gap:10px}
+  #ans{
+    flex:1;min-width:0;padding:14px 16px;border:2px solid var(--line);border-radius:14px;
+    background:#fffdf7;color:var(--ink);font:600 1.1rem/1.4 "Microsoft YaHei",sans-serif;outline:none;
+  }
+  #ans:focus{border-color:var(--jade);box-shadow:0 0 0 4px rgba(63,111,90,.14)}
+  button{
+    border:0;border-radius:14px;padding:13px 18px;cursor:pointer;font:700 1rem/1.3 "Microsoft YaHei",sans-serif;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  button:hover{transform:translateY(-2px)}
+  button:focus-visible{outline:3px solid rgba(63,111,90,.35);outline-offset:3px}
+  button:active{transform:translateY(0)}
+  .primary{background:var(--vermillion);color:#fff;box-shadow:0 8px 20px rgba(178,71,50,.24)}
+  .primary:hover{background:var(--vermillion-dark)}
+  .secondary{background:var(--jade);color:#fff}
+  .ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+  .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  #tip{
+    min-height:58px;margin:18px 0 0;padding:14px 16px;border-radius:14px;background:rgba(63,111,90,.08);
+    color:var(--jade);font:700 1rem/1.65 "Microsoft YaHei",sans-serif;
+  }
+  .avatar-card{padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative;overflow:hidden}
+  .avatar-card[data-emotion="鼓励"]{background:linear-gradient(160deg,rgba(238,248,239,.95),rgba(255,252,244,.96))}
+  .avatar-card[data-emotion="讲解"]{background:linear-gradient(160deg,rgba(235,243,252,.96),rgba(255,252,244,.96))}
+  .avatar-card[data-emotion="纠错"]{background:linear-gradient(160deg,rgba(253,238,234,.96),rgba(255,252,244,.96))}
+  .avatar-kicker{margin:0;color:var(--ink-soft);font:700 .78rem/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.12em}
+  #avatar-image{width:min(190px,62vw);height:190px;object-fit:contain;margin:14px auto 6px;display:block}
+  #avatar-fallback{
+    display:none;width:150px;height:150px;margin:20px auto 12px;border:2px dashed currentColor;border-radius:50%;
+    place-items:center;font:800 1rem/1.5 "Microsoft YaHei",sans-serif;color:var(--ink-soft);
+  }
+  .avatar-card.fallback #avatar-image{display:none}
+  .avatar-card.fallback #avatar-fallback{display:grid}
+  .emotion-badge{
+    display:inline-flex;align-self:center;margin:0 0 12px;padding:7px 14px;border-radius:999px;
+    background:var(--ink);color:#fff;font:700 .84rem/1 "Microsoft YaHei",sans-serif;letter-spacing:.08em;
+  }
+  #bubble{
+    margin:0;padding:16px;border-radius:18px 18px 18px 5px;background:#fffdf7;border:1px solid var(--line);
+    color:var(--ink-soft);font:500 .92rem/1.7 "Microsoft YaHei",sans-serif;text-align:left;
+  }
+  .avatar-note{margin:12px 0 0;color:var(--ink-soft);font:500 .75rem/1.5 "Microsoft YaHei",sans-serif}
+  footer{margin-top:20px;text-align:center;color:var(--ink-soft);font:500 .8rem/1.6 "Microsoft YaHei",sans-serif}
+  .pulse{animation:pulse .5s ease}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.045)}100%{transform:scale(1)}}
+  @media(max-width:760px){
+    main{padding-top:24px}.hero{align-items:center}.seal{width:68px;height:68px;font-size:1rem;border-radius:14px}
+    .game-layout{grid-template-columns:1fr}.avatar-card{order:-1}.input-row{flex-direction:column}.primary{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
-<h1>成语接龙 · 华文小助手</h1>
-<div id="box">愚公移山</div>
-<input id="ans" placeholder="接一个成语（首字 = 上一成语尾字）" onkeydown="if(event.key==='Enter')check()">
-<button onclick="check()">提交</button>
-<p id="tip"></p>
-<p id="score">得分：0</p>
+<a class="skip-link" href="#game">跳到游戏区域</a>
+<main>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">华文小助手 · L1 情绪驱动</p>
+      <h1>成语接龙</h1>
+      <p class="subtitle">从“山”开始接力。答对会鼓励，提示会讲解，出错会纠错。</p>
+    </div>
+    <div class="seal" aria-label="华文小助手印章">华文<br>小助手</div>
+  </header>
+
+  <section class="game-layout" id="game">
+    <div class="game-card">
+      <div class="scoreboard" aria-label="游戏状态">
+        <div class="metric"><span class="metric-label">得分</span><span class="metric-value" id="score">0</span></div>
+        <div class="metric"><span class="metric-label">连对</span><span class="metric-value" id="streak">0</span></div>
+        <div class="metric"><span class="metric-label">轮次</span><span class="metric-value" id="round">1</span></div>
+      </div>
+
+      <div class="current-wrap">
+        <p class="hint-label">当前成语</p>
+        <div id="box" aria-live="polite">愚公移山</div>
+        <p class="tail-hint">下一个首字：<strong id="tail">山</strong></p>
+      </div>
+
+      <div class="controls">
+        <label class="input-label" for="ans">输入一个四字成语，首字要等于当前尾字</label>
+        <div class="input-row">
+          <input id="ans" autocomplete="off" placeholder="例如：山穷水尽" aria-describedby="tip">
+          <button class="primary" id="submit-btn" type="button">提交</button>
+        </div>
+        <div class="button-row">
+          <button class="secondary" id="hint-btn" type="button">给我提示</button>
+          <button class="ghost" id="reset-btn" type="button">重新开始</button>
+        </div>
+      </div>
+      <p id="tip" role="status" aria-live="polite">在输入框里接一个成语吧。</p>
+    </div>
+
+    <aside class="avatar-card" id="avatar-stage" data-emotion="鼓励" aria-label="情绪形象">
+      <p class="avatar-kicker">情绪标签 · 形象反馈</p>
+      <img id="avatar-image" src="assets/avatar-encourage.svg" alt="鼓励表情：微笑点赞">
+      <div id="avatar-fallback" aria-hidden="true">L0<br>文本气泡</div>
+      <span class="emotion-badge" id="emotion-label">情绪：鼓励</span>
+      <p id="bubble" aria-live="polite">准备好了吗？先从“山穷水尽”开始试试。</p>
+      <p class="avatar-note">图片加载失败或使用 <code>?fallback=1</code> 时自动降级为纯文本。</p>
+    </aside>
+  </section>
+
+  <footer>纯前端单文件 · 不联网 · 不收集数据 · 原创 SVG 表情</footer>
+</main>
 
 <script>
-let last = "山";
-let score = 0;
-let used = ["愚公移山"];               // 已用过的成语，防重复
-function check(){
-  const w = document.getElementById("ans").value.trim();
-  const tip = document.getElementById("tip");
-  if(!w){ tip.innerText = "请输入一个成语"; return; }
-  if(w.length < 4){ tip.innerText = "成语一般为 4 个字，请检查"; return; }
-  if(used.indexOf(w) >= 0){
-    tip.innerText = "这个成语已经用过啦，换一个";
-    tip.style.color = "#c62828";
-    return;
+  // 本局词库只收录可串联的常见四字成语；不在词库中的词会提示换一个。
+  const IDIOMS = [
+    "山穷水尽","尽善尽美","美中不足","足智多谋","谋事在人","人山人海","海阔天空",
+    "空穴来风","风调雨顺","顺理成章","章台杨柳","柳暗花明","明察秋毫","毫发无损",
+    "损人利己","己所不欲","欲速不达","达官贵人","人杰地灵","灵机一动","动人心弦",
+    "弦外之音","音容笑貌","貌合神离","离经叛道","道听途说","说一不二","二话不说",
+    "说三道四","四面楚歌","歌舞升平","平易近人","人定胜天","天长地久","久别重逢",
+    "逢凶化吉","吉星高照","照本宣科","科班出身","身临其境","境由心生","生龙活虎",
+    "虎头蛇尾","尾大不掉","掉以轻心","心花怒放","放虎归山","山清水秀","秀外慧中",
+    "中流砥柱","柱石之坚","坚如磐石","石破天惊","惊天动地","地久天长"
+  ];
+
+  const AVATARS = {
+    "鼓励": {src:"assets/avatar-encourage.svg", alt:"鼓励表情：微笑点赞"},
+    "讲解": {src:"assets/avatar-explain.svg", alt:"讲解表情：翻开的书"},
+    "纠错": {src:"assets/avatar-correct.svg", alt:"纠错表情：认真提醒"}
+  };
+
+  const state = {
+    current: "愚公移山",
+    last: "山",
+    score: 0,
+    streak: 0,
+    round: 1,
+    used: ["愚公移山"]
+  };
+
+  const els = {
+    input: document.getElementById("ans"),
+    box: document.getElementById("box"),
+    tail: document.getElementById("tail"),
+    score: document.getElementById("score"),
+    streak: document.getElementById("streak"),
+    round: document.getElementById("round"),
+    tip: document.getElementById("tip"),
+    avatarStage: document.getElementById("avatar-stage"),
+    avatarImage: document.getElementById("avatar-image"),
+    avatarFallback: document.getElementById("avatar-fallback"),
+    emotionLabel: document.getElementById("emotion-label"),
+    bubble: document.getElementById("bubble")
+  };
+
+  let forceFallback = new URLSearchParams(location.search).get("fallback") === "1";
+
+  function setEmotion(label, message){
+    const avatar = AVATARS[label];
+    els.avatarStage.dataset.emotion = label;
+    els.emotionLabel.textContent = "情绪：" + label;
+    els.bubble.textContent = message;
+    els.avatarImage.src = avatar.src;
+    els.avatarImage.alt = avatar.alt;
+    els.avatarFallback.textContent = "L0\n" + label;
+    if(forceFallback) showFallback();
   }
-  if(w[0] === last){
-    score += 10;
-    used.push(w);
-    tip.innerText = "✓ 接对了！";
-    tip.style.color = "#2e7d32";
-    last = w[w.length - 1];
-    document.getElementById("box").innerText = w;
-    document.getElementById("score").innerText = "得分：" + score;
-    document.getElementById("ans").value = "";
-  } else {
-    tip.innerText = "✗ 首字应为「" + last + "」";
-    tip.style.color = "#c62828";
+
+  function showFallback(){
+    forceFallback = true;
+    els.avatarStage.classList.add("fallback");
+    els.avatarFallback.setAttribute("aria-hidden", "false");
   }
-}
+
+  function speakStatus(message, color){
+    els.tip.textContent = message;
+    els.tip.style.color = color;
+    els.tip.classList.remove("pulse");
+    void els.tip.offsetWidth;
+    els.tip.classList.add("pulse");
+  }
+
+  function updateStatus(){
+    els.box.textContent = state.current;
+    els.tail.textContent = state.last;
+    els.score.textContent = state.score;
+    els.streak.textContent = state.streak;
+    els.round.textContent = state.round;
+  }
+
+  function resetGame(){
+    state.current = "愚公移山";
+    state.last = "山";
+    state.score = 0;
+    state.streak = 0;
+    state.round = 1;
+    state.used = ["愚公移山"];
+    updateStatus();
+    els.input.value = "";
+    setEmotion("鼓励", "新一局开始。试试“山穷水尽”。");
+    speakStatus("已重新开始，从“山”接龙。", "#3f6f5a");
+    els.input.focus();
+  }
+
+  function giveHint(){
+    const candidates = IDIOMS.filter(word => word.startsWith(state.last) && !state.used.includes(word));
+    if(candidates.length === 0){
+      setEmotion("讲解", "本局词库暂时没有以“" + state.last + "”开头的成语，可以点“重新开始”。");
+      speakStatus("讲解：本局词库暂时没有可用提示。", "#3f6f5a");
+      return;
+    }
+    const hint = candidates[0];
+    setEmotion("讲解", "可以试试“" + hint + "”。它首字是“" + state.last + "”。");
+    speakStatus("讲解：试试“" + hint + "”。", "#3f6f5a");
+  }
+
+  function check(){
+    const word = els.input.value.trim();
+    if(!word){
+      setEmotion("纠错", "还没有输入内容。请先写一个四字成语。");
+      speakStatus("请先输入一个成语。", "#b24732");
+      return;
+    }
+    if(word.length !== 4){
+      setEmotion("纠错", "“" + word + "”不是四个字。本游戏只接四字成语。");
+      speakStatus("成语一般为 4 个字，请检查。", "#b24732");
+      return;
+    }
+    if(state.used.includes(word)){
+      setEmotion("纠错", "“" + word + "”已经用过了，换一个没有出现过的成语。");
+      speakStatus("这个成语已经用过啦，换一个。", "#b24732");
+      return;
+    }
+    if(!IDIOMS.includes(word)){
+      setEmotion("讲解", "“" + word + "”不在本局词库里。可以点“给我提示”，或换一个常见四字成语。");
+      speakStatus("本局词库未收录这个成语，请点提示或换一个。", "#a8792d");
+      return;
+    }
+    if(word[0] !== state.last){
+      setEmotion("纠错", "“" + word + "”的首字是“" + word[0] + "”，此时要接“" + state.last + "”。");
+      speakStatus("✗ 首字应为“" + state.last + "”。", "#b24732");
+      return;
+    }
+
+    state.streak += 1;
+    state.score += 10 + Math.max(0, state.streak - 1) * 2;
+    state.used.push(word);
+    state.current = word;
+    state.last = word[word.length - 1];
+    state.round += 1;
+    updateStatus();
+    setEmotion("鼓励", "接得漂亮！“" + word + "”已得 " + (10 + Math.max(0, state.streak - 1) * 2) + " 分，下一字是“" + state.last + "”。");
+    speakStatus("✓ 接对了！下一字是“" + state.last + "”。", "#3f6f5a");
+    els.input.value = "";
+    els.input.focus();
+  }
+
+  els.avatarImage.addEventListener("error", showFallback);
+  document.getElementById("submit-btn").addEventListener("click", check);
+  document.getElementById("hint-btn").addEventListener("click", giveHint);
+  document.getElementById("reset-btn").addEventListener("click", resetGame);
+  els.input.addEventListener("keydown", event => {
+    if(event.key === "Enter") check();
+  });
+
+  if(forceFallback) showFallback();
+  els.input.focus();
 </script>
 </body>
 </html>

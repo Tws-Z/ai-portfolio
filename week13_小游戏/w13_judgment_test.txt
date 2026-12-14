@@ -1,0 +1,7 @@
+空输入 | tip=请先输入一个成语。 | emotion=纠错
+短词 | tip=成语一般为 4 个字，请检查。 | emotion=纠错
+重复 | tip=这个成语已经用过啦，换一个。 | emotion=纠错
+首字不对 | tip=✗ 首字应为“山”。 | emotion=纠错
+提示 | tip=讲解：试试“山穷水尽”。 | emotion=讲解
+五轮后 | score=70 | streak=5 | round=6 | current=谋事在人
+降级 | class=avatar-card fallback | fallback=L0/鼓励
