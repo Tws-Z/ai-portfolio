@@ -12,3 +12,5 @@ langchain-ollama
 chromadb
 mcp[cli]
 streamlit
+faster-whisper>=1.2.0
+av<19

@@ -213,9 +213,10 @@ python week11_智能体/planner_agent.py --cloud --auto-confirm --unsafe-no-guar
 
 ## 第 14 周预习：多模态与语音
 
-- `week14_多模态/multimodal.py`：兼容 `QWEN_API_KEY` / `DASHSCOPE_API_KEY` 的图像理解与语音转写入口。
-- `week14_多模态/W14预习记录.md`：两个自问自答、素材状态、隐私判断和待配置密钥说明。
+- `week14_多模态/multimodal.py`：OpenRouter 免费视觉与文字模型 + 本地 faster-whisper 中文语音转写。
+- `week14_多模态/W14预习记录.md`：两个自问自答、免费模型、素材来源、隐私与版权说明。
+- `week14_多模态/W14多模态验证.txt`：图片理解、中文音频转写和口语点评的完整真实输出。
 - `week14_多模态/Capstone启动盘点.md`：作品清单、v2.0 范围、上线方式和 README 三节草稿。
-- `data/pic1.jpg`、`data/student_speech.mp3`：课程骨架自带的脱敏示例素材。
+- `data/pic1.jpg`、`data/student_speech.mp3`：公开仓库中的课程脱敏示例素材；用户提供的游戏音频保存在忽略目录 `data/private/`。
 
-当前 `DASHSCOPE_API_KEY` 为空，因此多模态 API 仍未实测通过；填写本人密钥后运行 `python week14_多模态/multimodal.py` 即可补齐验证。
+W14 免费链路已实际跑通：OpenRouter 视觉端点返回 `cost=0`，Whisper 自动识别中文置信度 99.93%，最终点评完整输出。
